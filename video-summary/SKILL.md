@@ -330,11 +330,13 @@ tags:
 | 情况 | 处理 |
 |------|------|
 | 下载网络失败 | 启用 `proxy-on` 代理后重试一次，再失败则向用户反馈错误 |
+| 单个视频报 `Sign in to confirm you're not a bot`（同一代理下别的视频正常） | 是该视频单独触发风控，换 IP 无效：`player_client`（web/mweb/tv/ios/android_vr/web_embedded…）、Invidious/Piped/cobalt/DownSub 全被同一堵墙挡住。唯一可靠解法是用户提供 cookies：在其浏览器登录 youtube.com 后用 **Get cookies.txt LOCALLY** 扩展导出 `cookies.txt`（需含 `SID`/`HSID`/`SSID`/`APISID`/`SAPISID`/`__Secure-1PSID`/`__Secure-3PSID`/`LOGIN_INFO` 整组），再 `yt-dlp --cookies <路径>`。本机 Chrome/Edge 配置目录为空，`--cookies-from-browser` 无解；Safari 的 `Cookies.binarycookies` 受 TCC 保护读不到。用完提醒用户删除 cookies 文件 |
+| `--list-subs` 只列出 `xx-orig` 轨 | `-orig` 就是 ASR 原音字幕轨，下载时要同时带 `--write-auto-subs`，否则报 `There are no subtitles for the requested languages`。同一视频里若还有一个“英文”轨读起来像机翻（steals→interceptions、连续长句像改写），那是自动翻译轨，不能当 ASR 原文用 |
 | 视频有字幕 | 走路径 A：`--skip-download --write-subs --write-auto-subs --sub-langs "zh-Hans,zh-CN,zh,en"` 直接下载字幕作为文字稿来源，不必转写 |
 | 视频无字幕 | 走路径 B：`-f "ba" -x --audio-format mp3` 下载仅音频后 whisper 转写，避免下载完整视频 |
 | 下载的既有视频流又有音频流 | 保留 `--merge-output-format mp4` 合并 |
 | 转写语言不确定 | 用 `-l auto` 自动检测 |
-| 视频时长很长（>1 小时） | 转写耗时长（medium 约 5-10 倍速于实时），先向用户说明预计时间，`-pp` 展示进度；赶时间可换 small 模型 |
+| 视频时长很长（>1 小时） | 转写耗时长，先向用户说明预计时间，`-pp` 展示进度；赶时间可换 small 模型。本机实测（M 系列 8 核，medium-q5_0）：75 分钟音频耗时 13 分 55 秒 ≈ 5.4 倍速，瓶颈在 encode（约 1095 ms/次）与 batchd（占 65%） |
 | 用户链接是 Bilibili | yt-dlp 直接支持，无需额外参数；注意 `danmaku` 弹幕不是字幕 |
 | 中英混说视频英文术语总被误听（如 chunking→trunking、query→curry） | 这是 whisper 的通病，两个模型都会犯，只能靠第 3 步校对修正；可尝试加 `--prompt "<领域词表>"`（如 `"RAG chunking embedding query rerank LLM"`）注入初始提示，实测对部分英文词有效但效果有限且可能引入新误听，不作为默认 |
 
