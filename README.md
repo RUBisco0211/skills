@@ -16,6 +16,7 @@
 | [video-summary](video-summary/) | 使用 `yt-dlp` 下载提取视频/音频/字幕，`whisper` 转写并整理为 Obsidian 风格 Markdown 笔记 | 依赖本机环境（`/opt/homebrew` 工具与 `~/Documents/Models` whisper 模型） |
 | [web-demo-video](web-demo-video/) | 为网页 Demo 设计讲解流程并录制演示视频，生成旁白稿、字幕与 TTS 旁白，依赖 computer-use | 可复用（需 Node、Playwright 与 ffmpeg；TTS 旁白需自备 `DASHSCOPE_API_KEY`） |
 | [spec-template](spec-template/) | 为 vibe coding / AI 协作项目初始化轻量文档规范体系：`AGENTS.md` 常驻约束、`WORKFLOW.md` 流程总纲、决策索引与正文、调研文档目录 | 可复用（纯模板，无外部依赖） |
+| [unlimited-svg](unlimited-svg/) | 用本地 Unlimited-SVG MLX（Q8）把位图批量转成可编辑 SVG，附批量包装脚本与质量自检 | 依赖本机环境（`~/SelfHosted/unlimited-svg-mlx/models/q8` 权重与 pipx 装的 `unlimited-svg-mlx`） |
 
 可复用性判据：
 
